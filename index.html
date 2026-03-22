@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OC 生辰八字生成器 - 寻根问命</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script src="https://unpkg.com/framer-motion@10.16.4/dist/framer-motion.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@300;400;600;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="bg-paper text-ink min-h-screen font-serif antialiased overflow-x-hidden relative">
+    
+    <!-- Background Decor -->
+    <div class="fixed inset-0 pointer-events-none z-0 opacity-10 flex items-center justify-center">
+        <div class="w-[800px] h-[800px] bg-[url('data:image/svg+xml;utf8,<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="50" r="48" fill="none" stroke="%23000" stroke-width="0.5"/><circle cx="50" cy="50" r="40" fill="none" stroke="%23000" stroke-width="0.5" stroke-dasharray="2 2"/><path d="M50 2 L50 98 M2 50 L98 50" stroke="%23000" stroke-width="0.2"/></svg>')] bg-cover bg-center"></div>
+    </div>
+
+    <!-- App Container -->
+    <div id="app" class="relative z-10 max-w-3xl mx-auto px-6 py-12 min-h-screen flex flex-col justify-center">
+        
+        <!-- Welcome Screen -->
+        <div id="welcome-screen" class="text-center space-y-12 py-20">
+            <div class="space-y-4">
+                <h1 class="text-5xl md:text-6xl font-black tracking-widest text-ink-dark drop-shadow-sm title-text">
+                    赋命于形
+                </h1>
+                <p class="text-xl text-ink-light tracking-[0.2em]">OC生辰八字推演录</p>
+            </div>
+            
+            <div class="max-w-md mx-auto text-center space-y-6 text-ink-light leading-relaxed">
+                <p>通过回答关于性格、经历与抉择的十个问题，我们将为您心仪的原创角色（OC）推演出最契合的生辰八字。</p>
+                <div class="w-12 h-[1px] bg-red-800 mx-auto opacity-50"></div>
+                <p class="text-sm">包含天干地支、五行喜忌及命运格局解析。</p>
+            </div>
+
+            <button id="start-btn" class="mt-8 px-12 py-4 bg-red-900 text-[#f5f0e6] rounded-sm hover:bg-red-800 transition-all duration-300 tracking-widest text-lg shadow-lg shadow-red-900/20 border border-red-700/50 hover:scale-[1.02]">
+                开启推演
+            </button>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="hidden w-full max-w-2xl mx-auto bg-[#faf7f2]/80 backdrop-blur-md p-8 md:p-12 rounded-lg shadow-2xl border border-[#e8dfce]">
+            <div class="flex justify-between items-center mb-12">
+                <span id="question-counter" class="text-red-900 font-bold text-xl tracking-widest font-mono">01/10</span>
+                <div class="flex-1 mx-6 h-[2px] bg-[#e8dfce] relative">
+                    <div id="progress-bar" class="absolute top-0 left-0 h-full bg-red-900 transition-all duration-500 ease-out w-[10%]"></div>
+                </div>
+            </div>
+
+            <div class="min-h-[300px] flex flex-col justify-center">
+                <h2 id="question-text" class="text-2xl md:text-3xl font-bold mb-10 leading-snug text-ink-dark"></h2>
+                
+                <div id="options-container" class="space-y-4">
+                    <!-- Options will be dynamically injected here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="hidden text-center py-32 space-y-8">
+            <div class="relative w-32 h-32 mx-auto">
+                <div class="absolute inset-0 border-4 border-[#e8dfce] rounded-full"></div>
+                <div class="absolute inset-0 border-4 border-red-900 rounded-full border-t-transparent animate-spin"></div>
+                <div class="absolute inset-0 flex items-center justify-center text-red-900">
+                    <i data-lucide="compass" class="w-10 h-10 animate-pulse"></i>
+                </div>
+            </div>
+            <p class="text-xl tracking-widest animate-pulse text-ink-light">推演天机中...</p>
+        </div>
+
+        <!-- Result Screen -->
+        <div id="result-screen" class="hidden w-full max-w-4xl mx-auto space-y-12 pb-20">
+            <div class="text-center space-y-4">
+                <h2 class="text-4xl font-black tracking-widest text-ink-dark">命局推演结果</h2>
+                <p class="text-ink-light tracking-widest">基于您的选择，推演出以下三种最可能的八字组合</p>
+                <button id="restart-btn" class="text-sm text-red-900 hover:text-red-700 underline underline-offset-4 tracking-widest mt-4">重新推演</button>
+            </div>
+
+            <div id="results-container" class="space-y-12">
+                <!-- Results injected here -->
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Script Modules -->
+    <script type="module" src="data.js"></script>
+    <script type="module" src="bazi_generator.js"></script>
+    <script type="module" src="app.js"></script>
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
